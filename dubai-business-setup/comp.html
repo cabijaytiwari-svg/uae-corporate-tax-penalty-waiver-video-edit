@@ -1,0 +1,51 @@
+<!DOCTYPE html><meta charset=utf8><style>
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#071a33;font-family:"Inter Display","Inter";color:#fff;position:relative}
+.ab{position:absolute}.full{position:absolute;inset:0;overflow:hidden}
+.navy{background:linear-gradient(165deg,#0d2b52 0%,#071a33 55%,#04101f 100%)}
+.gold{color:#e3bf4b}.k{font-weight:600;font-size:36px;letter-spacing:.5px}
+#cap{position:absolute;right:56px;bottom:270px;white-space:nowrap;text-align:right;background:rgba(7,26,51,.94);border-right:8px solid #d4ad33;padding:20px 30px 22px 34px;border-radius:14px 0 0 14px;font-weight:600;font-size:46px;line-height:1.22}
+.card{position:absolute;background:#fff;color:#071a33;border-radius:26px;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.h{font-weight:800;letter-spacing:-1.5px;line-height:1.04}
+.ico{border-radius:34px;background:#071a33;display:flex;align-items:center;justify-content:center;flex:none}
+svg{display:block;overflow:visible}
+</style><body><div class=full id=ui></div><div id=cap></div>
+<script>
+const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),E=x=>1-Math.pow(1-C(x),3),IO=x=>{x=C(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},
+P=(t,s,d=.45)=>E((t-s)/d),B=x=>{x=C(x);const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},L=(a,b,x)=>a+(b-a)*x;
+const pop=(t,s,y=40)=>`opacity:${C((t-s)/.2)};transform:translateY(${(1-P(t,s))*y}px) scale(${L(.94,1,B((t-s)/.45))});`;
+const BR=__BR__;
+// caption times come from a transcription of the narration
+const CAP=[[.15,1.95,'Opening a *business in Dubai?*'],[2.05,2.9,'First, decide:'],[2.9,4.5,'*free zone* or *mainland?*'],[4.68,6.2,'It depends on your *activity*'],[6.2,7.6,'and *where you want to operate.*'],[7.75,10.12,'In a free zone, a *qualifying company*'],[10.12,11.95,'pays *0% tax*'],[11.95,13.18,'on *qualifying income,*'],[13.18,14.12,'and *9%*'],[14.12,16,'on *non-qualifying income.*'],[16.22,17.25,'On the *mainland,*'],[17.25,18.85,'you pay *0%*'],[18.85,22.3,'on your first *AED 375,000*'],[22.3,23.6,'of *taxable income.*'],[23.74,24.38,'Above that,'],[24.38,25.65,'you pay *9%.*'],[25.9,27.34,'So check your *activity*'],[27.34,28.95,'before you *choose your zone.*']];
+const sv=(s,c,w,d)=>`<svg width=${s} height=${s} viewBox="0 0 64 64" fill=none stroke="${c}" stroke-width=${w} stroke-linecap=round stroke-linejoin=round>${d}</svg>`;
+const ic={gate:(s,c)=>sv(s,c,4.2,'<path d="M8 56V26l24-14 24 14v30M4 56h56M19 56V36h26v20M19 46h26"/>'),
+tower:(s,c)=>sv(s,c,4.2,'<path d="M4 56h56M12 56V26h16v30M28 56V8h20v48M35 18h6M35 28h6M35 38h6M18 36h4M18 46h4"/>'),
+bag:(s,c)=>sv(s,c,4.2,'<path d="M8 20h48v34H8zM23 20v-8h18v8M8 35h48M32 31v8"/>'),
+pin:(s,c)=>sv(s,c,4.2,'<path d="M32 58S12 38 12 25a20 20 0 0140 0c0 13-20 33-20 33z"/><circle cx=32 cy=25 r=7 />')};
+const clip=(n,t)=>`br/${n}/${String(Math.min(BR[n],Math.floor(Math.max(0,t)*30)+1)).padStart(4,'0')}.jpg`;
+const band=(n,t)=>`<img class="ab wait" style="left:0;top:1212px;width:1080px;height:708px;-webkit-mask-image:linear-gradient(transparent 0,#000 190px)" src="${clip(n,t)}">`;
+const grid=t=>`<div class="full navy"></div><svg class=ab width=1080 height=1920 style="opacity:.1">${[...Array(14)].map((_,i)=>`<path d="M${-300+i*130+t*10} 1920L${300+i*130+t*10} 0" stroke="#e3bf4b" stroke-width=1.5 />`).join('')}</svg>`;
+function cut(t,a,b,fn){if(t<a-.25||t>b+.25)return'';const i=IO((t-a+.25)/.5),top=100*(1-i);
+ return `<div class=full style="clip-path:inset(${top}% 0 0 0)">${fn(t)}</div>`+(i<1?`<div class=ab style="left:0;right:0;height:10px;background:#d4ad33;top:${top}%"></div>`:'')}
+const eyebrow=(s,t,a,y=210)=>`<div class="ab k gold" style="left:80px;top:${y}px;${pop(t,a)}">${s}</div>`;
+// scenes take absolute time
+function hook(t){const c=(x,a,i,s)=>`<div class=card style="left:${x}px;top:850px;width:440px;height:400px;padding:44px;${pop(t,a,80)}"><div class=ico style="width:150px;height:150px">${ic[i](92,'#e3bf4b')}</div><div class=h style="font-size:70px;margin-top:52px;letter-spacing:-2px;white-space:nowrap">${s}</div></div>`;
+ return `<img class="ab wait" src="city.jpg" style="height:1920px;left:${-500-t*20}px;top:0;transform:scale(${1.02+t*.012})"><div class=full style="background:linear-gradient(rgba(7,26,51,.95),rgba(7,26,51,.8) 38%,rgba(7,26,51,.15) 68%,rgba(7,26,51,.45))"></div>`+eyebrow('UAE business setup',t,-1,250)+`<div class="ab h" style="left:80px;top:312px;width:940px;font-size:128px;letter-spacing:-4px">Opening a<br>business in<br><span class=gold>Dubai?</span></div><div class=ab style="left:80px;top:750px;height:8px;width:${260*P(t,.3,.6)}px;background:#d4ad33"></div>`+c(80,2.9,'gate','Free zone')+c(560,3.78,'tower','Mainland')}
+function decide(t){const r=(y,a,i,h,s)=>`<div class=card style="left:80px;top:${y}px;width:920px;height:270px;display:flex;align-items:center;gap:42px;padding:0 50px;${pop(t,a,70)}"><div class=ico style="width:160px;height:160px">${ic[i](96,'#e3bf4b')}</div><div><div class=h style="font-size:66px">${h}</div><div style="font-size:40px;font-weight:500;color:#45566f;margin-top:12px">${s}</div></div></div>`;
+ return grid(t)+band('decide',t-4.3)+eyebrow('Before you choose',t,4.6)+`<div class="ab h" style="left:80px;top:272px;width:920px;font-size:112px;${pop(t,4.65)}">Two things<br>decide it</div>`+r(610,5.55,'bag','Your activity','What the business does')+r(920,6.4,'pin','Your location','Where you want to operate')}
+const head=(t,a,i,s,sub)=>`<div class=ab style="left:80px;top:200px;display:flex;align-items:center;gap:36px;${pop(t,a)}"><div class=ico style="width:150px;height:150px;background:#d4ad33">${ic[i](94,'#071a33')}</div><div><div class=h style="font-size:112px;letter-spacing:-3px">${s}</div><div class="k gold" style="margin-top:10px">${sub}</div></div></div>`;
+function free(t){const r=(y,a,p,h,s,g)=>`<div class=card style="left:80px;top:${y}px;width:920px;height:360px;display:flex;align-items:center;padding:0 50px;${g?'background:#d4ad33;':''}${pop(t,a,80)}"><div class=h style="font-size:220px;letter-spacing:-10px;width:400px;flex:none">${p}</div><div><div class=h style="font-size:60px">${h}</div><div style="font-size:36px;font-weight:500;color:${g?'#071a33':'#45566f'};margin-top:16px;line-height:1.25">${s}</div></div></div>`;
+ const ph=(y,a,b,s)=>t>=b?'':`<div class=ab style="left:80px;top:${y}px;width:920px;height:360px;border:4px dashed rgba(227,191,75,.5);border-radius:26px;opacity:${C((t-a)/.4)};display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:600;color:rgba(227,191,75,${C((b-.17-t)/.15)})">${s}</div>`;
+ return grid(t)+band('free',t-7.4)+head(t,7.85,'gate','Free zone','For companies that meet the conditions')+ph(440,8.3,10.55,'Qualifying income')+ph(830,8.5,13.55,'Non-qualifying income')+r(440,10.4,'0%','Qualifying income','Mainly from qualifying activities')+r(830,13.4,'9%','Non-qualifying income','Taxed directly at the standard rate',1)}
+// stacked tax bands: the 0% block fills first, the 9% block grows on top of it
+function main(t){const a=P(t,17.5,.7),b=P(t,23.85,.6),y0=1190,h0=340*a,h1=290*b,blk=(top,h,bg,p,l1,l2,o)=>`<div class=ab style="left:80px;top:${top}px;width:920px;height:${h}px;background:${bg};color:#071a33;border-radius:26px;overflow:hidden"><div style="opacity:${o};position:absolute;left:50px;right:40px;bottom:0;height:${h}px;display:flex;align-items:center"><div class=h style="font-size:200px;letter-spacing:-9px;width:370px;flex:none">${p}</div><div><div style="font-size:42px;font-weight:600">${l1}</div><div class=h style="font-size:72px;letter-spacing:-2px;white-space:nowrap;margin-top:8px">${l2}</div></div></div></div>`;
+ return grid(t)+band('main',t-15.8)+head(t,16.4,'tower','Mainland','Tax on your taxable income')
+ +(a>0?blk(y0-h0,h0,'#fff','0%',`<span style="opacity:${C((t-19.1)/.25)}">On the first</span>`,`<span style="opacity:${C((t-19.3)/.25)}">AED 375,000</span>`,C((t-17.65)/.25)):'')
+ +(b>0?blk(y0-340-16-h1,h1,'#d4ad33','9%','On the amount above','AED 375,000',C((t-24.05)/.25)):`<div class=ab style="left:80px;top:${y0-340-16-290}px;width:920px;height:290px;border:4px dashed rgba(227,191,75,.5);border-radius:26px;opacity:${C((t-19.5)/.4)};display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:600;color:#e3bf4b">Above AED 375,000</div>`)}
+function end(t){const c=(x,a,i,h,r)=>`<div class=card style="left:${x}px;top:690px;width:446px;height:610px;padding:42px 38px;${pop(t,a,70)}"><div style="display:flex;align-items:center;gap:20px">${ic[i](66,'#071a33')}<div class=h style="font-size:54px;white-space:nowrap">${h}</div></div>${r.map(([p,s])=>`<div style="border-top:3px solid #dfe5ee;margin-top:30px;padding-top:22px"><div class=h style="font-size:104px;letter-spacing:-4px">${p}</div><div style="font-size:35px;font-weight:600;color:#45566f;margin-top:6px;white-space:nowrap">${s}</div></div>`).join('')}</div>`;
+ return grid(t)+`<div class=ab style="left:80px;top:250px;width:${170*P(t,25.9,.5)}px;height:10px;background:#d4ad33"></div><div class="ab h" style="left:80px;top:300px;width:940px;font-size:124px;letter-spacing:-4px;${pop(t,25.9)}">Check your<br><span class=gold>activity first</span></div>`+c(80,26.3,'gate','Free zone',[['0%','Qualifying income'],['9%','Non-qualifying']])+c(554,26.5,'tower','Mainland',[['0%','First AED 375,000'],['9%','Above AED 375,000']])+`<div class=ab style="left:80px;top:1350px;width:920px;font-size:32px;line-height:1.4;color:#b9c6d8;${pop(t,26.8)}">General information only. The free zone 0% rate has conditions. Confirm your position with the FTA or a qualified tax adviser.</div>`}
+window.render=async f=>{const t=f/30;
+ document.getElementById('ui').innerHTML=(t<4.9?hook(t):'')+cut(t,4.55,7.7,decide)+cut(t,7.7,16.12,free)+cut(t,16.12,25.78,main)+cut(t,25.78,99,end);
+ const c=CAP.find(c=>t>=c[0]&&t<c[1]),e=document.getElementById('cap');
+ if(c){e.style.display='';e.innerHTML=c[2].replace(/\*(.+?)\*/g,'<span class=gold>$1</span>');const p=E((t-c[0])/.18);e.style.opacity=p;e.style.transform=`translateX(${(1-p)*30}px)`}else e.style.display='none';
+ await Promise.all([...document.querySelectorAll('.wait')].map(x=>x.decode()))};
+</script>

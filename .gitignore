@@ -8,7 +8,7 @@ fr/
 out/
 prev/
 wav/
-models/
+models
 page.html
 *.wav
 node_modules/
