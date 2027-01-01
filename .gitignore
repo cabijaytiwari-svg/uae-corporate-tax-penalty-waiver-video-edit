@@ -1,0 +1,16 @@
+# raw footage and downloaded stock are not committed
+src/
+stock/
+city.jpg
+# generated
+br/
+fr/
+out/
+prev/
+wav/
+models/
+page.html
+*.wav
+node_modules/
+__pycache__/
+.env*

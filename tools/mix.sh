@@ -1,0 +1,1 @@
+ffmpeg -v error -y -i voice.wav -i music.wav -i sfx.wav -filter_complex "[0]aformat=channel_layouts=stereo,apad=whole_dur=37.6,asplit[v][k];[1]volume=0.34[m];[m][k]sidechaincompress=threshold=0.03:ratio=5:attack=25:release=380[d];[v][d][2]amix=3:normalize=0,atrim=0:37.6,loudnorm=I=-14:TP=-1.5:LRA=8" -ar 48000 mix.wav
