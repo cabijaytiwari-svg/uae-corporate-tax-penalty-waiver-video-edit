@@ -1,0 +1,66 @@
+<!DOCTYPE html><meta charset=utf8><style>
+@font-face{font-family:M;font-weight:500;src:url(fonts/Mukta-Medium.ttf)}@font-face{font-family:M;font-weight:600;src:url(fonts/Mukta-SemiBold.ttf)}
+@font-face{font-family:M;font-weight:700;src:url(fonts/Mukta-Bold.ttf)}@font-face{font-family:M;font-weight:800;src:url(fonts/Mukta-ExtraBold.ttf)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#0a1f4d;font-family:M;color:#fff;position:relative}
+.ab{position:absolute}.full{position:absolute;inset:0;overflow:hidden}.h{font-weight:800;line-height:1.22}
+.ph{position:absolute;left:0;width:1080px;overflow:hidden}.ph img{position:absolute;left:50%;top:50%;max-width:none}
+.red{background:#b80f2a}.blue{background:#0a1f4d}.y{color:#ffc928}
+#cap{position:absolute;left:0;width:1080px;top:1420px;text-align:center}#cap span{display:inline-block;background:#fff;color:#0a1f4d;font-weight:700;font-size:62px;line-height:1.3;padding:14px 34px 8px;border-radius:14px;white-space:nowrap}#cap b{color:#b80f2a;font-weight:800}
+.src{position:absolute;left:70px;top:1232px;font-size:36px;font-weight:500;opacity:.8}
+</style><body><div class=full id=st></div><div id=cap><span></span></div><script>
+const T=__T__,J=T.lines,C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),E=x=>1-Math.pow(1-C(x),3),IO=x=>{x=C(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},L=(a,b,x)=>a+(b-a)*x;
+const c=(i,k)=>J[i].cap[k][0],NP=n=>String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+const up=(t,s,y=46)=>`opacity:${C((t-s)/.18)};transform:translateY(${(1-E((t-s)/.45))*y}px);`;
+const slam=(t,s)=>`opacity:${C((t-s)/.07)};transform:scale(${L(1.5,1,E((t-s)/.25))});transform-origin:0 50%;`;
+const AR={ktm:2800/1573,stupa:4/3,everest:2800/1866,ballot:1.5,yoga:2400/2790,sign:2400/1602,flags:4/3,wheels:1.5};
+// photo filling a strip, with slow push-in; fx shifts the crop (-1..1)
+function ph(n,top,h,t,fx=0,z=1.04,sp=.012){const k=Math.max(1080/AR[n],h)*(z+Math.max(0,t)*sp),w=k*AR[n],m=(w-1080)/2;
+ return `<div class=ph style="top:${top}px;height:${h}px"><img src="img/${n}.jpg" style="height:${k}px;transform:translate(calc(-50% - ${fx*m}px),-50%)"></div>`}
+const shade=(a,b)=>`<div class=full style="background:linear-gradient(${a},${b})"></div>`;
+const sym=(y,x=70)=>`<div class=ab style="left:${x}px;top:${y-4}px;font-size:32px;font-weight:500;text-shadow:0 1px 8px #000">प्रतीकात्मक तस्बिर</div>`;
+const CH=(p,s,col='#0a1f4d')=>`<svg width=${s} height=${s} viewBox="0 0 64 64"><path d="M12 34l13 13 27-31" fill=none stroke="${col}" stroke-width=10 stroke-linecap=round stroke-linejoin=round pathLength=1 stroke-dasharray=1 stroke-dashoffset=${1-C(p)} /></svg>`;
+const SH=[
+// 1 hook
+[0,t=>ph('ktm',0,1920,t,0,1.02,.02)+shade('180deg','rgba(10,31,77,.93) 0%,rgba(10,31,77,.72) 42%,rgba(10,31,77,0) 66%,rgba(10,31,77,.5) 100%')+
+ `<div class="ab h" style="left:70px;top:250px;font-size:112px;text-shadow:0 2px 20px rgba(0,0,0,.4)">निशा अधिकारीको<br>नियुक्ति</div>
+ <div class="ab h" style="left:0;top:560px;background:#b80f2a;padding:34px 60px 12px 70px;font-size:170px;line-height:1.2">किन विवाद?</div>`],
+// 2 what happened
+[J[2].a,(t,g)=>`<div class="full blue"></div>`+ph('flags',0,760,t,.1)+sym(700)+
+ (g<c(2,2)-.1?`<div class=ab style="left:70px;top:808px;font-size:66px;font-weight:600;${up(t,.15)}">अभिनेत्री</div><div class="ab h" style="left:70px;top:905px;font-size:172px;line-height:1.16;${up(g,c(2,1)-.1)}">निशा<br>अधिकारी</div>`:'')+`<div class="ab" style="left:70px;top:808px;font-weight:600;font-size:66px;${up(g,c(2,2)-.1)}">नेपाल आरोग्य पर्यटन वर्ष <b class=y>२०२७</b></div><div class="ab h" style="left:70px;top:905px;font-size:172px;line-height:1.16;${up(g,c(2,3)+.5)}">राष्ट्रिय<br>संयोजक</div>`],
+[J[3].a,(t,g)=>`<div class="full red"></div>`+ph('stupa',0,760,t,0)+
+ `<div class="ab" style="left:70px;top:820px;font-weight:600;font-size:54px;${up(t,.1)}">पर्यटन बोर्डको</div><div class="ab h" style="left:70px;top:905px;font-size:146px;line-height:1.2;${up(t,.55)}">निर्देशक सरहको<br>सुविधा</div>`],
+// 3 questions
+[J[4].a,(t,g)=>{const s=c(4,3),n=Math.round(91*E((g-s+.1)/.6));return `<div class=full style="background:#fff"></div>`+ph('ballot',0,1060,t,-.1)+sym(1000)+
+ `<div class=ab style="left:0;right:0;top:1060px;bottom:0;background:#0a1f4d"></div>${g<s-.1?`<div class="ab h" style="left:70px;top:1130px;font-size:150px;${up(t,.3)}">उम्मेदवार</div>`:''}<div class="ab h" style="left:0;top:180px;background:#b80f2a;padding:20px 40px 6px 70px;font-size:68px;${up(g,c(4,1),0)}">काठमाडौँ–५ को चुनाव</div>
+ <div class="ab h" style="left:70px;top:1078px;font-size:250px;line-height:1.2;white-space:nowrap;${slam(g,s-.1)}"><span class=y>${NP(n)}</span> <span style="font-size:130px">मत</span></div>`}],
+[J[5].a,(t,g)=>ph('sign',0,1920,t,-.55)+shade('180deg','rgba(184,15,42,.94) 0%,rgba(184,15,42,.86) 50%,rgba(184,15,42,.12) 74%,rgba(184,15,42,.3) 100%')+
+ ['योग्यता?','प्रक्रिया?','पारदर्शिता?'].map((w,i)=>`<div class="ab h" style="left:70px;top:${300+i*270}px;font-size:190px;${slam(g,[c(5,0)+.75,c(5,1)+.35,c(5,2)+.15][i])}">${w}</div>`).join('')],
+[J[6].a,(t,g)=>`<div class="full blue"></div>`+ph('ktm',0,560,t,.3)+
+ `<div class="ab h" style="left:70px;top:620px;font-size:118px;${up(t,.2)}">ज्वाला संग्रौला</div><div class=ab style="left:70px;top:768px;font-size:54px;font-weight:600;${up(t,.3)}">सांसद, रास्वपा</div>
+ <div class="ab h" style="left:0;top:900px;background:#b80f2a;padding:36px 60px 14px 70px;font-size:60px;font-weight:600;transform:translateX(${(1-E((g-c(6,2)+.15)/.4))*-1080}px)">माग<div class=h style="font-size:128px;line-height:1.25;white-space:nowrap">नियुक्ति खारेज</div></div><div class=src style="${up(g,c(6,2))}">स्रोत: अनलाइनखबर, नेपाल प्रेस</div>`],
+// 4 other side
+[J[7].a,(t,g)=>{const q=IO((g-c(7,2)+.25)/.5);return ph('everest',0,1920,t,.05)+(q>0?`<div class=full style="clip-path:inset(0 0 0 ${100*(1-q)}%)">${ph('yoga',0,1920,t-2,0)}</div>`:'')+shade('180deg','rgba(10,31,77,.9) 0%,rgba(10,31,77,.62) 48%,rgba(10,31,77,.05) 74%,rgba(10,31,77,.45) 100%')+
+ `<div class="ab h y" style="left:70px;top:230px;font-size:92px;${up(t,.05)}">समर्थकको तर्क</div>`+['सगरमाथा आरोहण','योग','मिडियाको अनुभव'].map((w,i)=>{const s=[c(7,1),c(7,2),c(7,2)+.55][i];return `<div class="ab h" style="left:70px;top:${400+i*170}px;font-size:112px;display:flex;align-items:center;gap:34px;white-space:nowrap;${up(g,s)}">${CH((g-s-.1)/.3,92,'#ffc928')}<span>${w}</span></div>`}).join('')+sym(1310)}],
+[J[8].a,(t,g)=>`<div class="full blue"></div>`+ph('wheels',0,700,t,0)+
+ `<div class=ab style="left:70px;top:770px;font-size:56px;font-weight:600;${up(t,.1)}">निशा अधिकारीको भनाइ</div><div class="ab h" style="left:70px;top:870px;font-size:124px;line-height:1.24;${up(g,c(8,1)-.1)}">अहिले <span class=y>कुनै दलको</span><br>सदस्य होइन</div>`],
+// 5 demands
+[J[9].a,(t,g)=>{const s=c(9,1)+.5,r=c(9,2);return `<div class="full red"></div><div class="ab h y" style="left:70px;top:270px;font-size:84px;${up(t,0)}">हाम्रो विरोध</div>
+ <div class="ab h" style="left:70px;top:440px;font-size:200px;${up(g,c(9,1)-.1)}"><span style="opacity:${L(1,.55,C((g-r)/.2))}">व्यक्तिसँग</span><div class=ab style="left:-10px;top:112px;height:18px;width:${E((g-s)/.3)*692}px;background:#ffc928"></div></div>
+ <div class="ab h" style="left:0;top:800px;width:1080px;background:#fff;color:#b80f2a;padding:60px 70px 24px;font-size:204px;line-height:1.2;white-space:nowrap;transform:translateX(${(1-E((g-r+.1)/.35))*-1080}px)">प्रक्रियासँग</div>`}],
+[J[10].a,(t,g)=>`<div class="full red"></div><div class="ab h" style="left:70px;top:210px;font-size:84px"><span class=y>हाम्रो माग</span></div>`+
+ ['मापदण्ड सार्वजनिक गर','नियुक्तिमाथि पुनर्विचार गर','खुला प्रतिस्पर्धाबाट छान','जनआवाजको सम्मान गर'].map((w,i)=>{const s=J[10+i].a+.05,on=E((g-s)/.35);return `<div class=ab style="left:${70-(1-on)*1100}px;top:${370+i*235}px;width:940px;height:200px;background:#fff;color:#0a1f4d;border-radius:20px;display:flex;align-items:center;gap:30px;padding:0 40px"><div style="flex:none;width:92px"><div class=h style="font-size:120px;color:#b80f2a;line-height:1;padding-top:22px;text-align:center">${NP(i+1)}</div></div><div class=h style="font-size:70px;padding-top:12px;white-space:nowrap">${w}</div></div>`}).join('')],
+[J[13].b+.08,t=>`<div class="full red"></div><div class="ab h" style="left:0;width:1080px;text-align:center;top:520px;font-size:230px;line-height:1.16;transform:scale(${L(1.35,1,E(t/.22))})">पुनर्विचार<br><span class=y>गर!</span></div>`],
+// 6 close
+[J[14].a+.0,(t,g)=>{const m='मेरो विचारमा…',sg=[...new Intl.Segmenter('ne').segment(m)].map(x=>x.segment),k=Math.round(C((g-c(15,0)-.2)/1.3)*sg.length);return ph('stupa',0,1920,t,0)+shade('180deg','rgba(10,31,77,.95) 0%,rgba(10,31,77,.78) 50%,rgba(10,31,77,.1) 80%,rgba(10,31,77,.5) 100%')+
+ `<div class="ab h" style="left:70px;top:330px;font-size:190px;line-height:1.2;${up(t,0)}">तपाईंलाई<br><span class=y>के लाग्छ?</span></div>
+ <div class=ab style="left:70px;top:900px;width:940px;height:190px;border-radius:95px;background:#fff;color:#0a1f4d;display:flex;align-items:center;padding:0 24px 0 60px;${up(g,c(15,0)-.2)}"><div style="flex:1;font-size:66px;font-weight:600;padding-top:10px;white-space:nowrap">${k?sg.slice(0,k).join(''):'<span style="opacity:.55">कमेन्ट लेख्नुहोस्</span>'}${g%.8<.45?'<span style="display:inline-block;width:5px;height:64px;background:#b80f2a;vertical-align:-10px;margin-left:6px"></span>':''}</div>
+ <div style="width:142px;height:142px;border-radius:71px;background:#b80f2a;display:flex;align-items:center;justify-content:center"><svg width=74 height=74 viewBox="0 0 64 64"><path d="M32 54V12M14 29l18-18 18 18" fill=none stroke=#fff stroke-width=8 stroke-linecap=round stroke-linejoin=round /></svg></div></div>`}]];
+SH.forEach((s,i)=>{if(i&&i!==10)s[0]-=.15});
+async function render(f){const g=f/30;let i=0;while(i+1<SH.length&&g>=SH[i+1][0])i++;const t=g-SH[i][0],W=.3;let h='';
+ const hard=i===0||i===10||i===9;
+ if(!hard&&t<W){const q=IO(t/W);h=`<div class=full style="transform:translateX(${-q*260}px)">${SH[i-1][1](g-SH[i-1][0],g)}</div><div class=full style="transform:translateX(${(1-q)*1080}px)">${SH[i][1](t,g)}</div>`}else h=SH[i][1](t,g);
+ st.innerHTML=h;let k=null;for(const l of J)for(let j=0;j<l.cap.length;j++){const x=l.cap[j];if(g>=x[0]-.04&&g<(j+1<l.cap.length?l.cap[j+1][0]-.04:l.b+.12))k=x[2]}
+ const e=cap.firstChild;e.style.visibility=k?'visible':'hidden';if(k)e.innerHTML=k.replace(/\*(.+?)\*/g,'<b>$1</b>');
+ await Promise.all([...document.images].map(m=>m.decode().catch(()=>{})))}
+const ready=(async()=>{window.keep=await Promise.all(Object.keys(AR).map(async n=>{const m=new Image;m.src=`img/${n}.jpg`;await m.decode();return m}));await Promise.all([500,600,700,800].map(w=>document.fonts.load(w+' 40px M','क')))})();
+</script>
